@@ -1,79 +1,68 @@
-# 📊 Insurance Claims Visual Analytics — Tableau Dashboard Project
+# Car Insurance Claims Dashboard in Tableau: data visualization and storytelling
 
-This project presents an interactive Tableau dashboard analyzing insurance claim statistics. It explores policy performance, customer characteristics, settlement patterns, and claim behavior to help insurers identify trends, risks, and operational improvement opportunities.
+**An interactive Tableau Public dashboard on 7,647 car insurance policyholders. It explores who claims, how often and how much, by driver profile (age, gender, education, occupation, income, kids), vehicle (car type, use, age, Blue Book value) and area (urban vs rural).**
 
-🔗 **Live Dashboard:**  
-https://public.tableau.com/app/profile/deepti.agrawal2022/viz/DVTProject_DeeptiAgrawal/InsuranceClaimStatistics
-
----
-
-## 🚀 Project Overview
-Insurance companies receive thousands of claims every year, varying in type, severity, region, and settlement time. Understanding these claims through visual analytics can help decision-makers:
-
-- Identify high-risk policy segments  
-- Improve claim settlement processes  
-- Detect customer behavior patterns  
-- Optimize operational efficiencies  
-
-This Tableau project analyzes claim data to uncover actionable insights.
+🔗 **Live dashboard:** [Insurance Claim Statistics on Tableau Public](https://public.tableau.com/app/profile/deepti.agrawal2022/viz/DVTProject_DeeptiAgrawal/InsuranceClaimStatistics)
 
 ---
 
-## 📂 Dataset Summary
-The dataset includes key information such as:
+## What this project does
 
-- **Policy Type** (e.g., vehicle, health, property)
-- **Claim Amount**
-- **Region**
-- **Customer Age & Demographics**
-- **Settlement Duration**
-- **Claim Approval/Denial Status**
-- **Premium Range & Risk Levels**
+- **Data:** `Car claims for insurance.xlsx`, 7,647 rows × 21 columns:
+  - driver: `BIRTH`, `GENDER`, `MSTATUS`, `EDUCATION`, `OCCUPATION`, `INCOME`, `HOME_VAL`, `KIDSDRIV`, `HOMEKIDS`, `PARENT1`, `YOJ`, `TRAVTIME`
+  - vehicle: `CAR_TYPE`, `CAR_USE` (private / commercial), `CAR_AGE`, `BLUEBOOK`
+  - claims: `OLDCLAIM`, `CLM_FREQ`, `CLM_AMT`
+  - area: `URBANICITY`
+- **Dashboard:** claim frequency and claim amounts cut by these driver, vehicle and area attributes, with filters and tooltips to drill down.
+- **Report:** `DVT Project_DeeptiAgrawal.docx` explains each view and the insights.
 
----
+## Workflow
 
-## 📈 Dashboard Features
+```mermaid
+flowchart TB
+    X["Car claims for insurance.xlsx<br/>7,647 × 21"] --> C["Clean in Tableau<br/>currency fields · age from birth date · bins"] --> V["Worksheets<br/>by driver · vehicle · area"] --> D["Dashboard + story<br/>filters · tooltips"] --> P["Tableau Public"]
+```
 
-### **1. Claim Overview**
-- Total claims vs. settled vs. rejected  
-- Yearly and monthly claim submission trends  
-- High claim seasons and peak months  
+## Prerequisites
 
-### **2. Customer Demographics**
-- Age distribution of claimants  
-- Region-wise claim patterns  
-- Comparison of claim behavior across customer segments  
+- [Tableau Public](https://public.tableau.com/app/discover) (free desktop app) to rebuild or extend the dashboard
+- Or just a browser to view the live version
 
-### **3. Policy Type Performance**
-- Claims by policy type  
-- Average claim amount by category  
-- High-risk policy categories and claim ratios  
+## How to use it
 
-### **4. Settlement Analysis**
-- Average settlement time  
-- Pending vs. closed claim distributions  
-- Region-wise settlement efficiency  
+```bash
+git clone https://github.com/deept-agl/insurance-claims-data-visualization.git
+```
 
-### **5. Interactive Features**
-- Filters by policy type, region, year, settlement status  
-- Dynamic tooltips for deeper insights  
-- Multi-level drill-down from summary → details  
+1. **View:** open the live dashboard link above.
+2. **Rebuild:** in Tableau Public Desktop, Connect > Microsoft Excel > `Car claims for insurance.xlsx`. Convert `INCOME`, `HOME_VAL`, `BLUEBOOK`, `OLDCLAIM` and `CLM_AMT` to numbers if they come in as text, and work out age from `BIRTH`.
+3. **Download the original workbook:** on the Tableau Public page, use the download button to get the `.twbx`.
 
----
+## Questions it helps answer
 
-## 🧠 Business Insights
-- Certain regions show consistently higher claim volumes  
-- Settlement delays are strongly influenced by policy type  
-- Some customer age groups file more claims than others  
-- High-claim categories require stricter underwriting policies  
-- Clear seasonality exists in claim submissions  
+- Which car types and uses (private vs commercial) claim most often and for the most money?
+- How do claim frequency and amount change with driver age, education, occupation and income?
+- Do urban drivers claim more than rural ones?
+- Does having young drivers in the household (`KIDSDRIV`) raise claims?
 
----
+## Troubleshooting
 
-## 🛠️ Tools & Technologies
-- **Tableau Public**
-- Data Cleaning (Excel / Python)
-- Exploratory Data Analysis (pre-Tableau)
+| Problem | Fix |
+|---|---|
+| Amounts show as text (with `$`) | Change the field's data type to Number (decimal), or clean it in the data source. |
+| Age not available | Create a calculated field from `BIRTH`, for example `DATEDIFF('year', [BIRTH], TODAY())`. |
 
+## What you'll learn
 
-⭐ *If you found this dashboard useful, please star the repository!*
+- Preparing messy Excel data in Tableau
+- Choosing chart types for categorical and numeric comparisons
+- Building an interactive dashboard and a story for non-technical readers
+## More from DeeptiBuilds
+
+I build real Snowflake, data engineering and Gen AI projects every week and share the code here.
+
+[![YouTube](https://img.shields.io/badge/YouTube-@DeeptiBuilds-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@DeeptiBuilds)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Deepti%20Agrawal-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/deeptiagrawal29)
+[![Medium](https://img.shields.io/badge/Medium-Articles-000000?style=for-the-badge&logo=medium&logoColor=white)](https://medium.com/@deepti.agl2912)
+
+If this helped, a ⭐ on the repo helps other people find it.
